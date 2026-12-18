@@ -1,0 +1,24 @@
+{
+  "name": "shipping-map",
+  "description": "State shipping map rendered from the shipping status Google Sheet",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "preview": "SHEET_CSV_FILE=data/sample.csv node scripts/render.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Progress-Pharmacy/shipping-map.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Progress-Pharmacy/shipping-map/issues"
+  },
+  "homepage": "https://github.com/Progress-Pharmacy/shipping-map#readme",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
+  },
+  "private": true,
+  "type": "module"
+}
