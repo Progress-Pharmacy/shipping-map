@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "site");
 const SHEET_ID = "1fFaKirspE0dv8cCKx5o20RqD-gej7jO2tFxXOxW6O00";
 const SHEET_CSV_URL =
-  process.env.SHEET_CSV_URL || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+  process.env.SHEET_CSV_URL || `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=957379965`; // "US Shipping Status" tab
 
 // ---- Categories (order = legend order). Matched by keyword so small wording edits still work.
 const CATEGORIES = [
