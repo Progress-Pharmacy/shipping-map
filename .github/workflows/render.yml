@@ -2,12 +2,8 @@ name: Render shipping map
 
 on:
   workflow_dispatch: {}
-  repository_dispatch:
-    types: [sheet-updated]       # sent by Zapier when the Google Sheet changes
-  schedule:
-    - cron: "17 * * * *"         # hourly backup in case a trigger is missed
   push:
-    branches: [main]
+    branches: [main]             # Zapier commits data/statuses.csv when the SharePoint workbook changes
 
 permissions:
   contents: read
