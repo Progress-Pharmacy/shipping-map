@@ -69,7 +69,11 @@ function parseCsv(text) {
 
 async function loadSheet() {
   let text;
+  // data/statuses.csv is written by Zapier from the SharePoint Excel workbook.
+  // Once it exists it is the source; the Google Sheet is only read before that.
+  const committed = path.join(ROOT, "data", "statuses.csv");
   if (process.env.SHEET_CSV_FILE) text = fs.readFileSync(process.env.SHEET_CSV_FILE, "utf8");
+  else if (fs.existsSync(committed)) text = fs.readFileSync(committed, "utf8");
   else {
     const res = await fetch(SHEET_CSV_URL, { redirect: "follow" });
     if (!res.ok) throw new Error(`Sheet fetch failed: HTTP ${res.status}`);
